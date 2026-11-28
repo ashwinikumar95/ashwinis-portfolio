@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="caption-4 text-muted">404</p>
       <h1 className="heading-4 mt-3 text-white">Page not found</h1>
       <p className="body-3 mt-4 max-w-lg text-muted">
-        That link does not exist on {site.brand}. Head back to the home page to see packages and
+        That link does not exist on this site. Head back to the home page to see packages and
         contact options.
       </p>
       <Link

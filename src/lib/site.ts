@@ -3,7 +3,7 @@
  */
 export const site = {
   displayName: "Ashwini Kumar",
-  brand: "PortfolioAI",
+  brand: "Ashwini Kumar",
   role: "Freelance AI and automation developer",
   email: "ashwin.17tha@outlook.com",
   emailAlt: "ashwin.17tha@gmail.com",

@@ -1,4 +1,4 @@
-# PortfolioAI
+# Ashwini Kumar
 
 Freelance portfolio site for Ashwini Kumar — RAG chatbot packages, Playwright automation, and small web apps.
 

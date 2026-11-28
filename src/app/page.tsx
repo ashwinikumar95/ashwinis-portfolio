@@ -245,9 +245,7 @@ export default function Home() {
         <div className="band-inner flex flex-col gap-6 py-12 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="title-3 text-white">{site.brand}</p>
-            <p className="caption-2 mt-2 text-muted">
-              {site.displayName} · {site.role}
-            </p>
+            <p className="caption-2 mt-2 text-muted">{site.role}</p>
             <p className="caption-2 mt-3 max-w-sm text-muted">
               Built with AI-assisted tooling; public claims and demos are reviewed before
               publication.

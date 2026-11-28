@@ -10,8 +10,8 @@ export default function PrivacyPage() {
       <h1 className="heading-4 mt-6 text-white">Privacy</h1>
       <div className="body-3 mt-6 space-y-4 text-muted">
         <p>
-          {site.brand} is a personal freelance portfolio. Contact forms and WhatsApp chats are
-          handled directly between you and {site.displayName}.
+          This is a personal freelance portfolio for {site.displayName}. Contact forms and WhatsApp
+          chats are handled directly between you and {site.displayName}.
         </p>
         <p>
           If you email or message about a project, that information is used only to reply and
