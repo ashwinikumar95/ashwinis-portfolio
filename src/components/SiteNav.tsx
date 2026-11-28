@@ -1,0 +1,98 @@
+"use client";
+
+import { List, X } from "@phosphor-icons/react";
+import { useState } from "react";
+import { site, whatsappHref } from "@/lib/site";
+
+const links = [
+  { href: "#packages", label: "Packages" },
+  { href: "#work", label: "Work" },
+  { href: "#process", label: "Process" },
+  { href: "#faq", label: "FAQ" },
+];
+
+export function SiteNav() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-black"
+      >
+        Skip to content
+      </a>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
+        <nav
+          aria-label="Primary"
+          className="pointer-events-auto flex w-full max-w-3xl items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/70 px-3 py-2 backdrop-blur-md sm:px-4"
+        >
+          <a href="#top" className="title-3 text-white">
+            {site.brand}
+          </a>
+          <div className="hidden items-center gap-1 md:flex">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="button-sm rounded-lg px-3 py-2 text-muted transition duration-300 ease-out-soft hover:bg-surface-3 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-sm ml-1 rounded-lg bg-white px-3 py-2 text-black transition duration-300 ease-out-soft hover:bg-white/90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              WhatsApp
+            </a>
+          </div>
+          <button
+            type="button"
+            className="rounded-lg p-2 text-white transition duration-300 ease-out-soft hover:bg-surface-3 md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={22} weight="bold" /> : <List size={22} weight="bold" />}
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          </button>
+        </nav>
+      </header>
+
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 z-30 bg-black/95 backdrop-blur-xl transition duration-500 ease-out-soft md:hidden ${
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <div className="flex h-full flex-col gap-2 px-6 pt-24">
+          {links.map((link, index) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className={`heading-5 text-white transition duration-500 ease-out-soft ${
+                open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+              }`}
+              style={{ transitionDelay: open ? `${Math.min(index * 60, 400)}ms` : "0ms" }}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href={whatsappHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="button-md mt-6 inline-flex w-fit rounded-lg bg-white px-3 py-2 text-black"
+          >
+            Message on WhatsApp
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}

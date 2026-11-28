@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  images: {
+    // Default next/image optimizer needs a server; static hosts cannot use it.
+    unoptimized: true,
+  },
+  // cacheComponents / partialPrefetching enable PPR, which Next.js rejects
+  // during `output: "export"` ("PPR cannot be enabled in export mode").
   turbopack: {
     rules: {
       "*.css": {

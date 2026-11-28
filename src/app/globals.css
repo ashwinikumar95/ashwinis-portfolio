@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --surface: #181818;
+  --surface-2: #1f1f1f;
+  --surface-3: #272727;
+  --surface-4: #313131;
+  --foreground: #ffffff;
+  --muted: #9b9b9b;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.heading-1 {
+  @apply text-5xl font-semibold sm:text-6xl;
+  text-wrap: balance;
+  line-height: 1;
+}
+
+.heading-2 {
+  @apply text-4xl font-semibold sm:text-5xl;
+  text-wrap: balance;
+  line-height: 1;
+}
+
+.heading-3 {
+  @apply text-3xl font-semibold sm:text-4xl;
+  text-wrap: balance;
+  line-height: 40px;
+}
+
+.heading-4 {
+  @apply text-2xl font-semibold sm:text-3xl;
+  text-wrap: balance;
+  line-height: 36px;
+}
+
+.heading-5 {
+  @apply text-xl font-semibold sm:text-2xl;
+  text-wrap: balance;
+  line-height: 32px;
+}
+
+.title-1 {
+  @apply text-xl font-medium;
+  line-height: 28px;
+}
+
+.title-2 {
+  @apply text-lg font-medium;
+  line-height: 28px;
+}
+
+.title-3 {
+  @apply text-base font-medium;
+  line-height: 24px;
+}
+
+.body-3 {
+  @apply text-base font-normal;
+  text-wrap: pretty;
+  line-height: 24px;
+}
+
+.body-6 {
+  @apply text-sm font-normal;
+  text-wrap: pretty;
+  line-height: 20px;
+}
+
+.button-md {
+  @apply text-base font-semibold;
+  line-height: 24px;
+}
+
+.button-sm {
+  @apply text-sm font-semibold;
+  line-height: 20px;
+}
+
+.caption-2 {
+  @apply text-sm font-normal;
+  line-height: 20px;
+}
+
+.caption-4 {
+  @apply text-xs font-medium;
+  line-height: 16px;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ease-out-soft {
+  transition-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

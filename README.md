@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PortfolioAI
 
-## Getting Started
+Freelance portfolio site for Ashwini Kumar — RAG chatbot packages, Playwright automation, and small web apps.
 
-First, run the development server:
+Built with Next.js (static export) and deployed from this repository.
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## AI-Assisted Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This portfolio was developed using AI-assisted engineering workflows, including Cursor and ChatGPT.
 
-## Learn More
+AI tools supported implementation, UI development, debugging, documentation and refinement.
 
-To learn more about Next.js, take a look at the following resources:
+The resulting code, functionality, public claims and demonstrations are reviewed and validated before publication. AI assistance is part of the development workflow; it does not replace engineering judgment, testing or responsibility for the published work.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before you share the link
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Contact details live in `src/lib/site.ts`.
 
-## Deploy on Vercel
+Work screenshots live under `public/work/` (see [`public/work/CAPTURE.md`](public/work/CAPTURE.md)):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Playwright evidence (Allure + CI) → `public/work/playwright/` — included in this release
+- Workflow / RAG chatbot screenshots → capture real UI first; placeholders are not published in Selected work
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Playwright public proof: [enterprise-playwright](https://github.com/ashwinikumar95/enterprise-playwright) · [Actions](https://github.com/ashwinikumar95/enterprise-playwright/actions)
+
+## Deploy
+
+This project uses `output: "export"` in `next.config.ts`, so `npm run build` writes a static site to `out/`.
+
+Push to GitHub, then import the repo in Vercel (or any static host). No env vars required for v1.
+
+## Scripts
+
+- `npm run dev` — local development
+- `npm run build` — production static export to `out/`
+- `npm run start` — serve a non-export production build (optional; static hosts use `out/`)
+- `npm run lint` — ESLint
