@@ -61,25 +61,29 @@ export function TaglineReveal() {
   const splitAt = LINE_ONE.split(" ").length;
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24" aria-label="Tagline">
-      <p ref={ref} className="heading-2 max-w-[680px]">
-        {words.map((word, index) => {
-          const active = index < activeCount;
-          const breakAfter = index + 1 === splitAt;
-          return (
-            <span key={`${word}-${index}`}>
-              <span
-                className={`ease-out-soft inline transition duration-500 ${
-                  active ? "text-white" : "text-white/30"
-                }`}
-              >
-                {word}
+    <section className="band" aria-label="Tagline">
+      <div className="band-inner py-20 sm:py-24">
+        <p ref={ref} className="heading-2 max-w-[760px]">
+          {words.map((word, index) => {
+            const active = index < activeCount;
+            const breakAfter = index + 1 === splitAt;
+            return (
+              <span key={`${word}-${index}`}>
+                <span
+                  className={`ease-out-soft inline-block transition duration-500 ${
+                    active
+                      ? "translate-y-0 text-white opacity-100"
+                      : "translate-y-2 text-white/35"
+                  }`}
+                >
+                  {word}
+                </span>
+                {breakAfter ? <br /> : " "}
               </span>
-              {breakAfter ? <br /> : " "}
-            </span>
-          );
-        })}
-      </p>
+            );
+          })}
+        </p>
+      </div>
     </section>
   );
 }

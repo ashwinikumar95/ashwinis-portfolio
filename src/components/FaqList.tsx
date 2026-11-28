@@ -8,22 +8,22 @@ export function FaqList() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-surface">
+    <div className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-surface">
       {faqItems.map((item, index) => {
         const open = openIndex === index;
         return (
           <div key={item.q}>
             <button
               type="button"
-              className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition duration-300 ease-out-soft hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:px-6"
+              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition duration-300 ease-out-soft hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:px-6"
               aria-expanded={open}
               onClick={() => setOpenIndex(open ? null : index)}
             >
               <span className="title-2 text-white">{item.q}</span>
               <CaretDown
-                size={18}
+                size={20}
                 className={`shrink-0 text-muted transition duration-300 ease-out-soft ${
-                  open ? "rotate-180" : ""
+                  open ? "rotate-180 text-accent" : ""
                 }`}
               />
             </button>
@@ -33,7 +33,7 @@ export function FaqList() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="body-6 px-4 pb-4 text-muted sm:px-6">{item.a}</p>
+                <p className="body-6 px-5 pb-5 text-muted sm:px-6">{item.a}</p>
               </div>
             </div>
           </div>
