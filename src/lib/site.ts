@@ -289,6 +289,10 @@ export const projects: readonly Project[] = [
     evidence:
       "Public repository with green GitHub Actions runs and Allure report screenshots captured from those smoke suites.",
     proofLinks: [
+      {
+        label: "Proof-of-work case study",
+        href: "/proof-of-work/playwright-automation",
+      },
       { label: "Public GitHub repo", href: site.playwrightRepo },
       { label: "GitHub Actions CI", href: site.playwrightCi },
     ],

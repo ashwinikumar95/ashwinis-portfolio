@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static evidence reports include generated/minified third-party assets.
+    "public/proof-of-work/playwright-automation/reports/**",
   ]),
 ]);
 

@@ -95,18 +95,22 @@ export function WorkCases() {
 
                         {proofLinks.length > 0 ? (
                           <div className="mt-4 flex flex-wrap gap-3">
-                            {proofLinks.map((link) => (
+                            {proofLinks.map((link) => {
+                              const isExternal =
+                                link.href.startsWith("http://") || link.href.startsWith("https://");
+                              return (
                               <a
                                 key={link.href}
                                 href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                target={isExternal ? "_blank" : undefined}
+                                rel={isExternal ? "noopener noreferrer" : undefined}
                                 data-cta={`project-${project.slug}`}
                                 className="caption-2 text-white underline underline-offset-4 transition duration-300 ease-out-soft hover:text-accent"
                               >
                                 {link.label}
                               </a>
-                            ))}
+                              );
+                            })}
                           </div>
                         ) : null}
                       </div>

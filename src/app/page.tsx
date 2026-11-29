@@ -32,6 +32,8 @@ const packageIcons = {
 
 const featuredProject = projects[0];
 const featuredImage = featuredProject.images?.[0];
+const playwrightProofThumb =
+  "/proof-of-work/playwright-automation/automation-demo/screenshots/automation-demo-workflow.png";
 
 export default function Home() {
   return (
@@ -118,8 +120,8 @@ export default function Home() {
                           {featuredProject.capabilities[2] ?? featuredProject.summary}
                         </p>
                         <a
-                          href="#work"
-                          data-cta="hero-featured-project"
+                          href="/proof-of-work/playwright-automation"
+                          data-cta="hero-featured-proof-of-work"
                           className="caption-2 mt-3 inline-flex w-fit items-center gap-1.5 text-white transition duration-300 ease-out-soft hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
                           View case study
@@ -144,6 +146,38 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <article className="hero-rise hero-rise-delay-4 mt-8 overflow-hidden rounded-2xl border border-white/12 bg-surface transition duration-500 ease-out-soft hover:border-white/25 hover:shadow-[0_20px_48px_rgba(0,0,0,0.35)]">
+              <div className="grid gap-0 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+                <div className="relative aspect-video bg-surface-2 md:aspect-auto md:min-h-[220px]">
+                  <LightboxImage
+                    src={playwrightProofThumb}
+                    alt="Playwright proof-of-work screenshot from verified automation workflow"
+                    fill
+                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </div>
+                <div className="flex flex-col justify-between gap-4 px-5 py-5 sm:px-6 sm:py-6">
+                  <div>
+                    <p className="caption-4 text-accent">Proof of Work</p>
+                    <h2 className="heading-5 mt-2 text-white">Playwright Automation Engineering</h2>
+                    <p className="body-6 mt-3 text-muted">
+                      15 verified smoke tests passed across two demonstration applications,
+                      supported by browser recordings, screenshots and test reports.
+                    </p>
+                  </div>
+                  <a
+                    href="/proof-of-work/playwright-automation"
+                    data-cta="home-playwright-proof-card"
+                    className="btn-primary w-fit"
+                  >
+                    View Case Study
+                    <ArrowRight size={20} weight="bold" className="btn-arrow" />
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
