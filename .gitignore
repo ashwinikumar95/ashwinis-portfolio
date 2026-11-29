@@ -49,6 +49,9 @@ next-env.d.ts
 # Placeholder work screenshots (replace with real captures before publishing)
 /public/work/rag-chatbot/*.png
 /public/work/workflow/*.png
+!/public/work/workflow/05-editor.png
+!/public/work/workflow/09-canvas.png
+!/public/work/workflow/12-runs.png
 
 # editor
 .idea/

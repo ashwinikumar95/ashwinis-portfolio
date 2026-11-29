@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const LINE_ONE = "Ship the chatbot or automation";
-const LINE_TWO = "you need this week, not next quarter.";
+const LINE_ONE = "Enterprise software, AI systems,";
+const LINE_TWO = "and automation you can ship with confidence.";
 
 function subscribeReducedMotion(onStoreChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,8 +62,8 @@ export function TaglineReveal() {
 
   return (
     <section className="band" aria-label="Tagline">
-      <div className="band-inner py-20 sm:py-24">
-        <p ref={ref} className="heading-2 max-w-[760px]">
+      <div className="band-inner py-12 sm:py-14">
+        <p ref={ref} className="heading-3 max-w-[720px]">
           {words.map((word, index) => {
             const active = index < activeCount;
             const breakAfter = index + 1 === splitAt;
